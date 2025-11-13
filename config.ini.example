@@ -1,0 +1,34 @@
+# Synthesis Service Configuration Example
+# Copy this file to 'config.ini' and add your actual credentials
+
+[keycloak]
+# Keycloak authentication credentials
+# Replace with your actual credentials from Audiogram
+client_id = your-client-id-here
+client_secret = your-client-secret-here
+
+[iam]
+# IAM additional credentials (optional)
+# If specified - authorization will be attempted through PDP
+iam_account = demo
+iam_workspace = default
+
+[api]
+# API Configuration (default values - usually no need to change)
+api_address = grpc.audiogram-demo.mts.ai
+use_ssl = true
+timeout = 60
+
+[sso]
+# SSO Configuration (default values - usually no need to change)
+sso_url = https://sso.dev.mts.ai
+realm = audiogram-demo
+verify_sso = false
+
+[audio]
+# Audio Configuration
+# Default sample rate for synthesized audio (Hz)
+# Common values: 8000, 16000, 22050, 44100, 48000
+sample_rate = 22050
+
+
