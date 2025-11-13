@@ -16,6 +16,9 @@ build/
 *.mp3
 *.ogg
 
+# SSML examples output directory
+ssml_examples_output/
+
 # Config with credentials
 config.ini
 !config.ini.example

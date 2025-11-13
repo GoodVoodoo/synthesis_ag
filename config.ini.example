@@ -31,4 +31,19 @@ verify_sso = false
 # Common values: 8000, 16000, 22050, 44100, 48000
 sample_rate = 22050
 
+# ==========================================
+# SSML USAGE NOTES
+# ==========================================
+# To use SSML markup for advanced speech control, add the --ssml flag:
+#
+# python synthesize.py "<speak>Text here</speak>" output.wav --ssml --config config.ini
+#
+# Available SSML features:
+# - <speak speed='1.5' pitch='0.5'>...</speak> - Control speed and pitch
+# - <prosody speed='0.8' pitch='-0.3'>...</prosody> - Section-level control
+# - <break time='1.5s'/> - Add pauses
+# - <voice name='borisova' style='happy'>...</voice> - Change voice and emotion
+# - Use {' } after vowels for stress marks: жа{'}ркое -> жАркое
+#
+# See README.md or run: python ssml_examples.py --list
 

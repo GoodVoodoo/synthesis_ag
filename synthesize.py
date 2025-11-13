@@ -79,12 +79,13 @@ def synthesize_speech(
     iam_workspace: Optional[str] = None,
     sample_rate: int = 22050,
     config: dict = None,
+    use_ssml: bool = False,
 ) -> None:
     """
     Synthesize speech from text using specified voice.
     
     Args:
-        text: Text to synthesize
+        text: Text to synthesize (plain text or SSML markup)
         voice_name: Name of the voice to use
         output_file: Path where to save the audio file
         client_id: Keycloak client ID
@@ -93,6 +94,7 @@ def synthesize_speech(
         iam_workspace: Optional IAM workspace name
         sample_rate: Audio sample rate (default: 22050)
         config: Configuration dictionary
+        use_ssml: Whether to treat text as SSML markup (default: False)
     """
     if config is None:
         config = DEFAULT_CONFIG
@@ -130,18 +132,25 @@ def synthesize_speech(
         voice_style=tts_pb2.VOICE_STYLE_NEUTRAL,
     )
     
-    request = tts_pb2.SynthesizeSpeechRequest(
-        text=text,
-        sample_rate_hertz=sample_rate,
-        voice_name=voice_name,
-        encoding=tts_pb2.LINEAR_PCM,
-        language_code="ru",
-        synthesize_options=synthesize_options,
-    )
+    # Use either text or ssml field based on use_ssml parameter
+    request_params = {
+        "sample_rate_hertz": sample_rate,
+        "voice_name": voice_name,
+        "encoding": tts_pb2.LINEAR_PCM,
+        "language_code": "ru",
+        "synthesize_options": synthesize_options,
+    }
+    
+    if use_ssml:
+        request_params["ssml"] = text
+    else:
+        request_params["text"] = text
+    
+    request = tts_pb2.SynthesizeSpeechRequest(**request_params)
     
     # Connect and synthesize
     print(f"\n🎙️  Synthesizing with voice: {voice_name}")
-    print(f"📝 Text: {text}")
+    print(f"📝 {'SSML' if use_ssml else 'Text'}: {text}")
     print(f"🔊 Sample rate: {sample_rate} Hz")
     print(f"🌐 Connecting to: {config['api_address']}")
     
@@ -194,6 +203,12 @@ Examples:
   
   # Custom sample rate
   python synthesize.py "Test" test.wav --voice gavrilov --sample-rate 16000
+  
+  # SSML with speed and pitch control
+  python synthesize.py "<speak speed='1.5' pitch='0.5'>Быстрая речь</speak>" output.wav --ssml --config config.ini
+  
+  # SSML with pauses
+  python synthesize.py "<speak>Привет<break time='2s'/>как дела?</speak>" output.wav --ssml --config config.ini
         """
     )
     
@@ -241,6 +256,11 @@ Examples:
         "--list-voices",
         action="store_true",
         help="List all available voices and exit"
+    )
+    parser.add_argument(
+        "--ssml",
+        action="store_true",
+        help="Treat input text as SSML markup (default: plain text)"
     )
     
     args = parser.parse_args()
@@ -294,6 +314,7 @@ Examples:
         iam_account=iam_account,
         iam_workspace=iam_workspace,
         sample_rate=args.sample_rate,
+        use_ssml=args.ssml,
     )
 
 
