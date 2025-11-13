@@ -83,42 +83,22 @@ All examples will be saved to `ssml_examples_output/` directory.
 
 ### Pattern 1: Audiobook Style
 ```bash
-python synthesize.py "<speak speed='0.9'>
-Глава 1.<break time='1.5s'/>
-Была темная и бурная ночь.
-</speak>" audiobook.wav --ssml --config config.ini
+python synthesize.py "<speak speed='0.9'>Глава 1.<break time='1.5s'/>Была темная и бурная ночь.</speak>" audiobook.wav --ssml --config config.ini
 ```
 
 ### Pattern 2: Multi-Speaker Dialogue
 ```bash
-python synthesize.py "<speak>
-<voice name='gandzhaev'>Как дела?</voice>
-<break time='0.8s'/>
-<voice name='borisova' style='happy'>Отлично, спасибо!</voice>
-</speak>" dialogue.wav --ssml --config config.ini
+python synthesize.py "<speak><voice name='gandzhaev'>Как дела?</voice><break time='0.8s'/><voice name='borisova' style='happy'>Отлично, спасибо</voice></speak>" dialogue.wav --ssml --config config.ini
 ```
 
 ### Pattern 3: Presentation with Emphasis
 ```bash
-python synthesize.py "<speak speed='1.05'>
-Добро пожаловать на нашу презентацию.<break time='1s'/>
-Сегодня мы обсудим три ключевых момента:
-<break time='0.8s'/>
-Первое:<break time='0.3s'/> <prosody pitch='0.2'>эффективность</prosody>.
-<break time='0.8s'/>
-Второе:<break time='0.3s'/> <prosody pitch='0.2'>снижение затрат</prosody>.
-</speak>" presentation.wav --ssml --config config.ini
+python synthesize.py "<speak speed='1.05'>Добро пожаловать на нашу презентацию.<break time='1s'/>Сегодня мы обсудим три ключевых момента:<break time='0.8s'/>Первое:<break time='0.3s'/> <prosody pitch='0.2'>эффективность</prosody>.<break time='0.8s'/>Второе:<break time='0.3s'/> <prosody pitch='0.2'>снижение затрат</prosody>.</speak>" presentation.wav --ssml --config config.ini
 ```
 
 ### Pattern 4: Speed Variations
 ```bash
-python synthesize.py "<speak>
-<prosody speed='0.7'>Медленная речь для ясности.</prosody>
-<break time='1s'/>
-Обычная скорость речи здесь.
-<break time='1s'/>
-<prosody speed='1.5'>Быстрая речь для экономии времени.</prosody>
-</speak>" speeds.wav --ssml --config config.ini
+python synthesize.py "<speak><prosody speed='0.7'>Медленная речь для ясности.</prosody><break time='1s'/>Обычная скорость речи здесь.<break time='1s'/><prosody speed='1.5'>Быстрая речь для экономии времени.</prosody></speak>" speeds.wav --ssml --config config.ini
 ```
 
 ---
@@ -221,13 +201,7 @@ python synthesize.py "<speak>Text</speak>" output.wav --ssml --config config.ini
 Try creating your own! Use this template:
 
 ```bash
-python synthesize.py "<speak speed='1.0'>
-[Ваш основной текст здесь]
-<break time='1s'/>
-<prosody speed='1.2'>[Выделенный текст]</prosody>
-<break time='0.5s'/>
-<voice name='borisova' style='happy'>[Радостный голос]</voice>
-</speak>" my_custom.wav --ssml --config config.ini
+python synthesize.py "<speak speed='1.0'>[Ваш основной текст здесь]<break time='1s'/><prosody speed='1.2'>[Выделенный текст]</prosody><break time='0.5s'/><voice name='borisova' style='happy'>[Радостный голос]</voice></speak>" my_custom.wav --ssml --config config.ini
 ```
 
 Replace the bracketed parts with your own content!

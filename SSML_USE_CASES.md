@@ -2,6 +2,8 @@
 
 Real-world examples of how to use SSML for different applications and scenarios.
 
+> ⚠️ **Command Line Note**: Examples below are formatted with line breaks for readability. When copying to your terminal, put the SSML on a single line to avoid shell issues with special characters (especially `!`). See [QUICK_START_SSML.md](QUICK_START_SSML.md) for single-line examples.
+
 ## 📚 Table of Contents
 
 1. [Audiobook Production](#-audiobook-production)
@@ -20,13 +22,7 @@ Real-world examples of how to use SSML for different applications and scenarios.
 ### Chapter Introduction with Dramatic Pauses
 
 ```bash
-python synthesize.py "<speak speed='0.92'>
-<prosody pitch='-0.2'>Глава двадцать третья.</prosody>
-<break time='2s'/>
-<prosody pitch='0.1'>Последняя встреча</prosody>
-<break time='2.5s'/>
-Дождливым вечером, когда город погрузился во тьму, она приняла решение, которое изменило всё.
-</speak>" chapter_intro.wav --ssml --config config.ini
+python synthesize.py "<speak speed='0.92'><prosody pitch='-0.2'>Глава двадцать третья.</prosody><break time='2s'/><prosody pitch='0.1'>Последняя встреча</prosody><break time='2.5s'/>Дождливым вечером, когда город погрузился во тьму, она приняла решение, которое изменило всё.</speak>" chapter_intro.wav --ssml --config config.ini
 ```
 
 ### Dialogue Between Characters
@@ -80,13 +76,7 @@ python synthesize.py "<speak speed='1.0'>
 ### Voice Assistant Response
 
 ```bash
-python synthesize.py "<speak>
-<voice name='borisova' style='happy'>Хорошо!</voice>
-<break time='0.5s'/>
-Я установила будильник на <prosody pitch='0.2'>семь часов утра</prosody>.
-<break time='0.8s'/>
-Нужно ли что-нибудь еще?
-</speak>" assistant_response.wav --ssml --config config.ini
+python synthesize.py "<speak><voice name='borisova' style='happy'>Хорошо</voice><break time='0.5s'/>Я установила будильник на <prosody pitch='0.2'>семь часов утра</prosody>.<break time='0.8s'/>Нужно ли что-нибудь еще?</speak>" assistant_response.wav --ssml --config config.ini
 ```
 
 ### Error Message with Empathy

@@ -40,11 +40,7 @@ Control speed and pitch for specific text sections.
 
 **Example:**
 ```xml
-<speak>
-  Обычный текст, затем 
-  <prosody speed='1.3'>быстрая секция</prosody>, 
-  обратно к обычному.
-</speak>
+<speak>Обычный текст, затем <prosody speed='1.3'>быстрая секция</prosody>, обратно к обычному.</speak>
 ```
 
 ---
@@ -81,11 +77,7 @@ Switch voices and emotional styles.
 
 **Examples:**
 ```xml
-<speak>
-  <voice name='gandzhaev'>Мужской голос</voice>
-  <break/>
-  <voice name='borisova' style='happy'>Радостный женский голос!</voice>
-</speak>
+<speak><voice name='gandzhaev'>Мужской голос</voice><break/><voice name='borisova' style='happy'>Радостный женский голос</voice></speak>
 ```
 
 ---
@@ -121,34 +113,17 @@ Mark stressed vowels using `{'}` after the vowel:
 
 ### Dialogue
 ```xml
-<speak>
-  <voice name='gandzhaev'>Как дела?</voice>
-  <break time='0.8s'/>
-  <voice name='borisova' style='happy'>Отлично, спасибо!</voice>
-</speak>
+<speak><voice name='gandzhaev'>Как дела?</voice><break time='0.8s'/><voice name='borisova' style='happy'>Отлично, спасибо</voice></speak>
 ```
 
 ### Audiobook Style
 ```xml
-<speak speed='0.9'>
-  Глава 1.<break time='1.5s'/>
-  Была темная и бурная ночь.
-  <break time='0.8s'/>
-  <prosody speed='1.2'>Быстрые шаги приближались</prosody>, 
-  прошептал рассказчик.
-</speak>
+<speak speed='0.9'>Глава 1.<break time='1.5s'/>Была темная и бурная ночь.<break time='0.8s'/><prosody speed='1.2'>Быстрые шаги приближались</prosody>, прошептал рассказчик.</speak>
 ```
 
 ### Presentation
 ```xml
-<speak speed='1.05'>
-  Добро пожаловать на нашу презентацию.<break time='1s'/>
-  <prosody speed='0.9'>Сегодня мы рассмотрим три темы:</prosody>
-  <break time='1.5s'/>
-  Первое:<break time='0.5s'/> <prosody pitch='0.2'>эффективность</prosody>.
-  <break time='0.8s'/>
-  Второе:<break time='0.5s'/> <prosody pitch='0.2'>снижение затрат</prosody>.
-</speak>
+<speak speed='1.05'>Добро пожаловать на нашу презентацию.<break time='1s'/><prosody speed='0.9'>Сегодня мы рассмотрим три темы:</prosody><break time='1.5s'/>Первое:<break time='0.5s'/> <prosody pitch='0.2'>эффективность</prosody>.<break time='0.8s'/>Второе:<break time='0.5s'/> <prosody pitch='0.2'>снижение затрат</prosody>.</speak>
 ```
 
 ---

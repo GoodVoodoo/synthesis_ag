@@ -260,53 +260,25 @@ python synthesize.py "<speak>Мы ели жа{'}ркое, было очень ж
 #### Example 1: Audiobook Chapter with Pauses and Speed Control
 
 ```bash
-python synthesize.py "<speak>
-Глава 1.<break time='1.5s'/>
-Жаркое лето изменило все планы. Было решено сэкономить на поездке к морю и провести весь отпуск на даче.
-<break time='0.5s'/>
-<prosody speed='1.2'>Я уверен вам понравится, поставим бассейн, будем шашлыки жарить</prosody> - резюмировал Георгий.
-<break time='0.5s'/>
-Супруга не разделяла радость: <prosody pitch='0.3'>Я чувствую комары нас съедят</prosody>.
-</speak>" audiobook.wav --ssml --config config.ini
+python synthesize.py "<speak>Глава 1.<break time='1.5s'/>Жаркое лето изменило все планы. Было решено сэкономить на поездке к морю и провести весь отпуск на даче.<break time='0.5s'/><prosody speed='1.2'>Я уверен вам понравится, поставим бассейн, будем шашлыки жарить</prosody> - резюмировал Георгий.<break time='0.5s'/>Супруга не разделяла радость: <prosody pitch='0.3'>Я чувствую комары нас съедят</prosody>.</speak>" audiobook.wav --ssml --config config.ini
 ```
 
 #### Example 2: Dynamic Dialogue with Multiple Voices
 
 ```bash
-python synthesize.py "<speak>
-<voice name='gandzhaev' style='neutral'>Добрый день! Как прошло совещание?</voice>
-<break time='0.8s'/>
-<voice name='borisova' style='happy'>Отлично! Нас всех похвалили.</voice>
-<break time='0.8s'/>
-<voice name='gandzhaev' style='surprised'>Правда? Это замечательно!</voice>
-</speak>" dialogue.wav --ssml --config config.ini
+python synthesize.py "<speak><voice name='gandzhaev' style='neutral'>Добрый день. Как прошло совещание?</voice><break time='0.8s'/><voice name='borisova' style='happy'>Отлично. Нас всех похвалили.</voice><break time='0.8s'/><voice name='gandzhaev' style='surprised'>Правда? Это замечательно.</voice></speak>" dialogue.wav --ssml --config config.ini
 ```
 
 #### Example 3: Presentation with Speed Variations
 
 ```bash
-python synthesize.py "<speak speed='1.1'>
-Добро пожаловать на презентацию.<break time='1s'/>
-<prosody speed='0.9'>Сегодня мы рассмотрим три ключевых момента.</prosody>
-<break time='1.5s'/>
-Первое:<break time='0.5s'/> повышение эффективности.<break time='0.8s'/>
-Второе:<break time='0.5s'/> снижение затрат.<break time='0.8s'/>
-Третье:<break time='0.5s'/> улучшение качества.
-</speak>" presentation.wav --ssml --config config.ini
+python synthesize.py "<speak speed='1.1'>Добро пожаловать на презентацию.<break time='1s'/><prosody speed='0.9'>Сегодня мы рассмотрим три ключевых момента.</prosody><break time='1.5s'/>Первое:<break time='0.5s'/> повышение эффективности.<break time='0.8s'/>Второе:<break time='0.5s'/> снижение затрат.<break time='0.8s'/>Третье:<break time='0.5s'/> улучшение качества.</speak>" presentation.wav --ssml --config config.ini
 ```
 
 #### Example 4: Emotional Narrative
 
 ```bash
-python synthesize.py "<speak>
-<voice name='borisova' style='neutral'>Это была обычная история.</voice>
-<break time='0.8s'/>
-<voice name='borisova' style='happy'>Но все изменилось в один прекрасный день!</voice>
-<break time='0.8s'/>
-<voice name='borisova' style='surprised'>Никто не ожидал такого поворота событий.</voice>
-<break time='0.8s'/>
-<voice name='borisova' style='sad'>К сожалению, конец был грустным.</voice>
-</speak>" narrative.wav --ssml --config config.ini
+python synthesize.py "<speak><voice name='borisova' style='neutral'>Это была обычная история.</voice><break time='0.8s'/><voice name='borisova' style='happy'>Но все изменилось в один прекрасный день.</voice><break time='0.8s'/><voice name='borisova' style='surprised'>Никто не ожидал такого поворота событий.</voice><break time='0.8s'/><voice name='borisova' style='sad'>К сожалению, конец был грустным.</voice></speak>" narrative.wav --ssml --config config.ini
 ```
 
 ### ⚠️ Important SSML Notes
