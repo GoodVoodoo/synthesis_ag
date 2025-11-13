@@ -127,7 +127,7 @@ python synthesize.py "<speak>Первая часть<break time='2s'/>Втора
 
 ### Example 3: Multiple Voices
 ```bash
-python synthesize.py "<speak><voice name='gandzhaev'>Мужской голос</voice><break/><voice name='borisova' style='happy'>Женский голос!</voice></speak>" voices.wav --ssml --config config.ini
+python synthesize.py "<speak><voice name='gandzhaev'>Мужской голос</voice><break/><voice name='borisova' style='happy'>Радостный женский голос!</voice></speak>" voices.wav --ssml --config config.ini
 ```
 
 ---

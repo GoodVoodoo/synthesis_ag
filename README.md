@@ -235,7 +235,7 @@ Switch between different voices and emotional styles within the same synthesis.
 python synthesize.py "<speak><voice name='gandzhaev'>Мужской голос</voice><break/><voice name='borisova'>Женский голос</voice></speak>" output.wav --ssml --config config.ini
 
 # Different emotions
-python synthesize.py "<speak><voice name='borisova' style='happy'>Я так рада!</voice><break/><voice name='borisova' style='sad'>Но теперь грустно.</voice></speak>" output.wav --ssml --config config.ini
+python synthesize.py "<speak><voice name='borisova' style='happy'>Я так рада!</voice><break/><voice name='borisova' style='sad'>Но теперь мне грустно.</voice></speak>" output.wav --ssml --config config.ini
 
 # Multiple speakers dialogue
 python synthesize.py "<speak><voice name='gandzhaev'>Как дела?</voice><break/><voice name='borisova' style='happy'>Отлично, спасибо!</voice></speak>" output.wav --ssml --config config.ini

@@ -22,10 +22,10 @@ All SSML content must be wrapped in `<speak>` tags.
 
 **Examples:**
 ```xml
-<speak>Basic text</speak>
-<speak speed='1.5'>Fast speech</speak>
-<speak pitch='0.5'>High pitch</speak>
-<speak speed='0.8' pitch='-0.3'>Slow and low</speak>
+<speak>Базовый текст</speak>
+<speak speed='1.5'>Быстрая речь</speak>
+<speak pitch='0.5'>Высокий тон</speak>
+<speak speed='0.8' pitch='-0.3'>Медленно и низко</speak>
 ```
 
 ---
@@ -41,9 +41,9 @@ Control speed and pitch for specific text sections.
 **Example:**
 ```xml
 <speak>
-  Normal text, then 
-  <prosody speed='1.3'>fast section</prosody>, 
-  back to normal.
+  Обычный текст, затем 
+  <prosody speed='1.3'>быстрая секция</prosody>, 
+  обратно к обычному.
 </speak>
 ```
 
@@ -58,8 +58,8 @@ Add pauses of any duration. Self-closing tag.
 
 **Examples:**
 ```xml
-<speak>First part<break/>Second part</speak>
-<speak>Wait<break time='2s'/>Done!</speak>
+<speak>Первая часть<break/>Вторая часть</speak>
+<speak>Ждите<break time='2s'/>Готово!</speak>
 ```
 
 ---
@@ -82,9 +82,9 @@ Switch voices and emotional styles.
 **Examples:**
 ```xml
 <speak>
-  <voice name='gandzhaev'>Male voice</voice>
+  <voice name='gandzhaev'>Мужской голос</voice>
   <break/>
-  <voice name='borisova' style='happy'>Happy female voice!</voice>
+  <voice name='borisova' style='happy'>Радостный женский голос!</voice>
 </speak>
 ```
 
@@ -107,47 +107,47 @@ Mark stressed vowels using `{'}` after the vowel:
 
 ### Speed Variations
 ```xml
-<speak speed='0.7'>Slow</speak>
-<speak speed='1.0'>Normal</speak>
-<speak speed='1.5'>Fast</speak>
+<speak speed='0.7'>Медленно</speak>
+<speak speed='1.0'>Нормально</speak>
+<speak speed='1.5'>Быстро</speak>
 ```
 
 ### Pitch Variations
 ```xml
-<speak pitch='-0.5'>Low pitch</speak>
-<speak pitch='0.0'>Normal pitch</speak>
-<speak pitch='0.5'>High pitch</speak>
+<speak pitch='-0.5'>Низкий тон</speak>
+<speak pitch='0.0'>Нормальный тон</speak>
+<speak pitch='0.5'>Высокий тон</speak>
 ```
 
 ### Dialogue
 ```xml
 <speak>
-  <voice name='gandzhaev'>How are you?</voice>
+  <voice name='gandzhaev'>Как дела?</voice>
   <break time='0.8s'/>
-  <voice name='borisova' style='happy'>Great, thanks!</voice>
+  <voice name='borisova' style='happy'>Отлично, спасибо!</voice>
 </speak>
 ```
 
 ### Audiobook Style
 ```xml
 <speak speed='0.9'>
-  Chapter 1.<break time='1.5s'/>
-  It was a dark and stormy night.
+  Глава 1.<break time='1.5s'/>
+  Была темная и бурная ночь.
   <break time='0.8s'/>
-  <prosody speed='1.2'>Quick footsteps approached</prosody>, 
-  whispered the narrator.
+  <prosody speed='1.2'>Быстрые шаги приближались</prosody>, 
+  прошептал рассказчик.
 </speak>
 ```
 
 ### Presentation
 ```xml
 <speak speed='1.05'>
-  Welcome to our presentation.<break time='1s'/>
-  <prosody speed='0.9'>Today we'll cover three topics:</prosody>
+  Добро пожаловать на нашу презентацию.<break time='1s'/>
+  <prosody speed='0.9'>Сегодня мы рассмотрим три темы:</prosody>
   <break time='1.5s'/>
-  First:<break time='0.5s'/> <prosody pitch='0.2'>efficiency</prosody>.
+  Первое:<break time='0.5s'/> <prosody pitch='0.2'>эффективность</prosody>.
   <break time='0.8s'/>
-  Second:<break time='0.5s'/> <prosody pitch='0.2'>cost reduction</prosody>.
+  Второе:<break time='0.5s'/> <prosody pitch='0.2'>снижение затрат</prosody>.
 </speak>
 ```
 
@@ -179,27 +179,27 @@ Mark stressed vowels using `{'}` after the vowel:
 
 ### Basic SSML
 ```bash
-python synthesize.py "<speak>Hello world</speak>" output.wav --ssml --config config.ini
+python synthesize.py "<speak>Привет, мир</speak>" output.wav --ssml --config config.ini
 ```
 
 ### With Speed Control
 ```bash
-python synthesize.py "<speak speed='1.5'>Fast speech</speak>" output.wav --ssml --config config.ini
+python synthesize.py "<speak speed='1.5'>Быстрая речь</speak>" output.wav --ssml --config config.ini
 ```
 
 ### With Pauses
 ```bash
-python synthesize.py "<speak>First<break time='2s'/>Second</speak>" output.wav --ssml --config config.ini
+python synthesize.py "<speak>Первое<break time='2s'/>Второе</speak>" output.wav --ssml --config config.ini
 ```
 
 ### Multiple Voices
 ```bash
-python synthesize.py "<speak><voice name='gandzhaev'>Male</voice><break/><voice name='borisova'>Female</voice></speak>" output.wav --ssml --config config.ini
+python synthesize.py "<speak><voice name='gandzhaev'>Мужской</voice><break/><voice name='borisova'>Женский</voice></speak>" output.wav --ssml --config config.ini
 ```
 
 ### Complex Example
 ```bash
-python synthesize.py "<speak speed='0.95'>Chapter 1<break time='1.5s'/><prosody speed='1.1'>Direct speech here</prosody>, said the narrator.</speak>" output.wav --ssml --config config.ini
+python synthesize.py "<speak speed='0.95'>Глава 1<break time='1.5s'/><prosody speed='1.1'>Прямая речь здесь</prosody>, сказал рассказчик.</speak>" output.wav --ssml --config config.ini
 ```
 
 ---
