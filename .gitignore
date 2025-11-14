@@ -23,11 +23,16 @@ ssml_examples_output/
 config.ini
 !config.ini.example
 
+# Archives
+*.tar.gz
+*.zip
+
 # IDE
 .vscode/
 .idea/
 *.swp
 *.swo
 .DS_Store
+
 
 

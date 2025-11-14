@@ -1,0 +1,74 @@
+# Synthesis Project - Linux Setup Guide
+
+## Quick Start on Linux
+
+1. Extract the archive:
+   $ tar -xzf synthesis-project-linux.tar.gz
+   $ cd synthesis
+
+2. Set up Python virtual environment:
+   $ python3 -m venv venv
+   $ source venv/bin/activate
+
+3. Install dependencies from pyproject.toml:
+   $ pip install -e .
+
+4. Configure credentials:
+   $ cp config.ini.example config.ini
+   $ nano config.ini  # or use your preferred editor
+   
+   Edit the following sections:
+   [keycloak]
+   client_id = your-actual-client-id
+   client_secret = your-actual-client-secret
+   
+   [iam]
+   iam_account = demo
+   iam_workspace = default
+
+5. Test the installation:
+   $ python synthesize.py "Привет, мир!" test.wav --config config.ini
+   
+   Or use the executable directly:
+   $ ./synthesize.py "Привет, мир!" test.wav --config config.ini
+
+6. Run SSML tests (optional):
+   $ ./test_ssml.sh
+
+## File Permissions
+
+The following files have executable permissions:
+- setup.sh - Setup script
+- test_ssml.sh - SSML test script
+- synthesize.py - Main synthesis script
+- ssml_examples.py - SSML examples generator
+
+## System Requirements
+
+- Python 3.11 or higher
+- pip (Python package installer)
+- Internet connection for API access
+
+## Troubleshooting
+
+### Permission Issues
+If scripts aren't executable:
+$ chmod +x setup.sh test_ssml.sh synthesize.py ssml_examples.py
+
+### Python Version
+Check Python version:
+$ python3 --version
+
+### Dependencies
+If installation fails, ensure you have build tools:
+$ sudo apt-get install python3-dev build-essential  # Debian/Ubuntu
+$ sudo yum install python3-devel gcc  # RedHat/CentOS
+
+## Documentation
+
+See README.md for complete documentation including:
+- SSML syntax and examples
+- Voice options
+- Command-line usage
+- Advanced features
+
