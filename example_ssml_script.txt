@@ -1,0 +1,13 @@
+<speak>
+Глава первая.<break time='1.5s'/>
+Начало истории.
+<break time='1s'/>
+<prosody speed='1.2'>Было жаркое лето, и все планы изменились.</prosody>
+<break time='0.8s'/>
+<voice name='gandzhaev'>Как ты думаешь, что нам делать?</voice>
+<break time='0.5s'/>
+<voice name='borisova' style='happy'>Давай поедем на дачу!</voice>
+<break time='1s'/>
+И так началось наше приключение.
+</speak>
+

@@ -105,6 +105,25 @@ python synthesize.py "Добрый день!" greeting.wav --voice borisova --co
 python synthesize.py "Тестовое сообщение" test.wav --voice borisova --config config.ini
 ```
 
+### Using Text Files
+
+```bash
+# Read text from a .txt file (automatic detection)
+python synthesize.py script.txt output.wav --config config.ini
+
+# Explicitly specify text file with --text-file flag
+python synthesize.py --text-file script.txt output.wav --voice borisova --config config.ini
+
+# Use text file with SSML content
+python synthesize.py ssml_script.txt output.wav --ssml --config config.ini
+
+# Try the included example files
+python synthesize.py example_script.txt output.wav --config config.ini
+python synthesize.py example_ssml_script.txt output_ssml.wav --ssml --config config.ini
+```
+
+**Note**: The script automatically detects if the input is a file path. If a file with that name exists, it will read from it. You can also use the `--text-file` flag to explicitly specify a file.
+
 ### List Available Voices
 
 ```bash
@@ -299,19 +318,20 @@ python synthesize.py "<speak><voice name='borisova' style='neutral'>Это бы�
 ## 🛠️ Command-Line Options
 
 ```
-usage: synthesize.py [-h] [--voice {gandzhaev,borisova,gavrilov,kishchik}]
+usage: synthesize.py [-h] [--text-file TEXT_FILE] [--voice {gandzhaev,borisova,gavrilov,kishchik}]
                      [--sample-rate SAMPLE_RATE] [--config CONFIG]
                      [--client-id CLIENT_ID] [--client-secret CLIENT_SECRET]
                      [--iam-account IAM_ACCOUNT] [--iam-workspace IAM_WORKSPACE]
                      [--list-voices] [--ssml]
-                     text output
+                     [text] output
 
 Arguments:
-  text                  Text to synthesize (plain text or SSML markup)
+  text                  Text to synthesize (plain text, SSML markup, or path to .txt file)
   output                Output audio file path (e.g., output.wav)
 
 Options:
   -h, --help           Show help message and exit
+  --text-file          Path to .txt file containing text to synthesize
   --voice              Voice to use for synthesis (default: gandzhaev)
   --sample-rate        Audio sample rate in Hz (default: 22050)
   --config             Path to config.ini file with credentials
@@ -336,6 +356,10 @@ synthesis/
 ├── config.ini                 # Configuration file (with your credentials)
 ├── config.ini.example         # Example configuration file
 ├── pyproject.toml             # Python project dependencies
+│
+├── Example Files:
+├── example_script.txt         # Example plain text file for synthesis
+├── example_ssml_script.txt    # Example SSML text file for synthesis
 │
 ├── Documentation:
 ├── README.md                  # Main comprehensive documentation
@@ -393,10 +417,11 @@ sample_rate = 22050
 3. **Content Creation**: Create audio content from text scripts with SSML control
 4. **Voice Comparison**: Compare different voices with the same text
 5. **Integration Testing**: Test TTS API integration before full implementation
-6. **Audiobook Production**: Create dynamic audiobooks with pauses, speed variations, and emotional narration
+6. **Audiobook Production**: Create dynamic audiobooks with pauses, speed variations, and emotional narration (load chapters from .txt files)
 7. **Interactive Dialogues**: Generate multi-speaker dialogues with different voices and emotions
-8. **Presentations**: Create presentation audio with emphasis and timing control
+8. **Presentations**: Create presentation audio with emphasis and timing control (use text files for scripts)
 9. **Educational Content**: Produce learning materials with adjustable speech speed and emphasis
+10. **Batch Processing**: Process multiple text files to generate audio for podcasts, courses, or documentaries
 
 ## 🔍 Troubleshooting
 
@@ -490,6 +515,8 @@ python synthesize.py "<speak>Добро пожаловать<break time='0.5s'/>
 
 Create a simple script for batch processing multiple texts:
 
+### Option 1: Process multiple text strings
+
 ```bash
 #!/bin/bash
 
@@ -503,6 +530,28 @@ declare -a texts=(
 for i in "${!texts[@]}"; do
     python synthesize.py "${texts[$i]}" "output_$i.wav" --voice gandzhaev --config config.ini
 done
+```
+
+### Option 2: Process multiple text files
+
+```bash
+#!/bin/bash
+
+# batch_synthesize_files.sh
+for txtfile in scripts/*.txt; do
+    filename=$(basename "$txtfile" .txt)
+    python synthesize.py "$txtfile" "output/${filename}.wav" --voice gandzhaev --config config.ini
+done
+```
+
+**PowerShell version:**
+
+```powershell
+# batch_synthesize_files.ps1
+Get-ChildItem -Path "scripts\*.txt" | ForEach-Object {
+    $outputFile = "output\$($_.BaseName).wav"
+    python synthesize.py $_.FullName $outputFile --voice gandzhaev --config config.ini
+}
 ```
 
 ## 📝 Advanced Usage

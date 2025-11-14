@@ -1,0 +1,10 @@
+Добро пожаловать в систему синтеза речи!
+
+Это простой пример текстового файла, который можно использовать для синтеза речи.
+
+Вы можете использовать этот файл следующим образом:
+- Прямая передача файла: python synthesize.py example_script.txt output.wav --config config.ini
+- С флагом text-file: python synthesize.py --text-file example_script.txt output.wav --config config.ini
+
+Файл автоматически распознается и читается, а его содержимое преобразуется в речь.
+

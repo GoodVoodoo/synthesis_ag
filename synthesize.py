@@ -201,6 +201,12 @@ Examples:
   # Use config file
   python synthesize.py "Привет!" hello.wav --voice borisova --config config.ini
   
+  # Read from text file
+  python synthesize.py script.txt output.wav --voice gandzhaev --config config.ini
+  
+  # Or explicitly specify text file
+  python synthesize.py --text-file script.txt output.wav --voice gandzhaev --config config.ini
+  
   # Custom sample rate
   python synthesize.py "Test" test.wav --voice gavrilov --sample-rate 16000
   
@@ -209,12 +215,20 @@ Examples:
   
   # SSML with pauses
   python synthesize.py "<speak>Привет<break time='2s'/>как дела?</speak>" output.wav --ssml --config config.ini
+  
+  # SSML from file
+  python synthesize.py script_ssml.txt output.wav --ssml --config config.ini
         """
     )
     
     parser.add_argument(
         "text",
-        help="Text to synthesize"
+        nargs='?',
+        help="Text to synthesize or path to .txt file"
+    )
+    parser.add_argument(
+        "--text-file",
+        help="Path to .txt file containing text to synthesize"
     )
     parser.add_argument(
         "output",
@@ -273,6 +287,48 @@ Examples:
         print()
         sys.exit(0)
     
+    # Determine text source and read if from file
+    text_to_synthesize = None
+    
+    if args.text_file:
+        # Explicitly specified text file
+        text_file_path = Path(args.text_file)
+        if not text_file_path.exists():
+            print(f"❌ Error: Text file not found: {args.text_file}")
+            sys.exit(1)
+        if not text_file_path.suffix.lower() == '.txt':
+            print(f"⚠️  Warning: File doesn't have .txt extension: {args.text_file}")
+        try:
+            text_to_synthesize = text_file_path.read_text(encoding='utf-8')
+            print(f"📄 Reading text from file: {args.text_file}")
+            print(f"📏 Text length: {len(text_to_synthesize)} characters")
+        except Exception as e:
+            print(f"❌ Error reading text file: {e}")
+            sys.exit(1)
+    elif args.text:
+        # Check if text argument is actually a file path
+        text_path = Path(args.text)
+        if text_path.exists() and text_path.is_file():
+            # It's a file, try to read it
+            try:
+                text_to_synthesize = text_path.read_text(encoding='utf-8')
+                print(f"📄 Reading text from file: {args.text}")
+                print(f"📏 Text length: {len(text_to_synthesize)} characters")
+            except Exception as e:
+                # If reading fails, treat it as plain text
+                print(f"⚠️  Warning: Could not read as file, treating as plain text: {e}")
+                text_to_synthesize = args.text
+        else:
+            # It's plain text
+            text_to_synthesize = args.text
+    else:
+        print("❌ Error: No text provided!")
+        print("\nProvide text via:")
+        print("  1. Direct text: python synthesize.py \"Your text\" output.wav")
+        print("  2. Text file: python synthesize.py script.txt output.wav")
+        print("  3. --text-file flag: python synthesize.py --text-file script.txt output.wav")
+        sys.exit(1)
+    
     # Load credentials from config file if provided
     client_id = args.client_id
     client_secret = args.client_secret
@@ -306,7 +362,7 @@ Examples:
     
     # Synthesize
     synthesize_speech(
-        text=args.text,
+        text=text_to_synthesize,
         voice_name=args.voice,
         output_file=args.output,
         client_id=client_id,
