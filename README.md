@@ -108,21 +108,16 @@ python synthesize.py "Тестовое сообщение" test.wav --voice bori
 ### Using Text Files
 
 ```bash
-# Read text from a .txt file (automatic detection)
-python synthesize.py script.txt output.wav --config config.ini
-
-# Explicitly specify text file with --text-file flag
+# Read text from a .txt file
 python synthesize.py --text-file script.txt output.wav --voice borisova --config config.ini
 
 # Use text file with SSML content
-python synthesize.py ssml_script.txt output.wav --ssml --config config.ini
+python synthesize.py --text-file ssml_script.txt output.wav --ssml --config config.ini
 
 # Try the included example files
-python synthesize.py example_script.txt output.wav --config config.ini
-python synthesize.py example_ssml_script.txt output_ssml.wav --ssml --config config.ini
+python synthesize.py --text-file example_script.txt output.wav --config config.ini
+python synthesize.py --text-file example_ssml_script.txt output_ssml.wav --ssml --config config.ini
 ```
-
-**Note**: The script automatically detects if the input is a file path. If a file with that name exists, it will read from it. You can also use the `--text-file` flag to explicitly specify a file.
 
 ### List Available Voices
 
@@ -326,7 +321,7 @@ usage: synthesize.py [-h] [--text-file TEXT_FILE] [--voice {gandzhaev,borisova,g
                      [text] output
 
 Arguments:
-  text                  Text to synthesize (plain text, SSML markup, or path to .txt file)
+  text                  Text to synthesize (plain text or SSML markup)
   output                Output audio file path (e.g., output.wav)
 
 Options:
@@ -540,7 +535,7 @@ done
 # batch_synthesize_files.sh
 for txtfile in scripts/*.txt; do
     filename=$(basename "$txtfile" .txt)
-    python synthesize.py "$txtfile" "output/${filename}.wav" --voice gandzhaev --config config.ini
+    python synthesize.py --text-file "$txtfile" "output/${filename}.wav" --voice gandzhaev --config config.ini
 done
 ```
 
@@ -550,7 +545,7 @@ done
 # batch_synthesize_files.ps1
 Get-ChildItem -Path "scripts\*.txt" | ForEach-Object {
     $outputFile = "output\$($_.BaseName).wav"
-    python synthesize.py $_.FullName $outputFile --voice gandzhaev --config config.ini
+    python synthesize.py --text-file $_.FullName $outputFile --voice gandzhaev --config config.ini
 }
 ```
 

@@ -6,26 +6,18 @@ The synthesis service now supports reading text from `.txt` files in addition to
 
 ## What's New
 
-### 1. Automatic File Detection
-The script automatically detects if the input is a file path:
-
-```bash
-# If example_script.txt exists, it will be read automatically
-python synthesize.py example_script.txt output.wav --config config.ini
-```
-
-### 2. Explicit File Input with `--text-file` Flag
-You can explicitly specify a text file using the new `--text-file` flag:
+### 1. Explicit File Input with `--text-file` Flag
+You can specify a text file using the new `--text-file` flag:
 
 ```bash
 python synthesize.py --text-file script.txt output.wav --voice borisova --config config.ini
 ```
 
-### 3. Works with SSML
+### 2. Works with SSML
 Text files can contain SSML markup. Just use the `--ssml` flag:
 
 ```bash
-python synthesize.py example_ssml_script.txt output.wav --ssml --config config.ini
+python synthesize.py --text-file example_ssml_script.txt output.wav --ssml --config config.ini
 ```
 
 ## Usage Examples
@@ -33,16 +25,16 @@ python synthesize.py example_ssml_script.txt output.wav --ssml --config config.i
 ### Basic Text File
 ```bash
 # Simple text file synthesis
-python synthesize.py example_script.txt output.wav --config config.ini
+python synthesize.py --text-file example_script.txt output.wav --config config.ini
 
 # With specific voice
-python synthesize.py script.txt output.wav --voice borisova --config config.ini
+python synthesize.py --text-file script.txt output.wav --voice borisova --config config.ini
 ```
 
 ### SSML Text File
 ```bash
 # SSML content from file
-python synthesize.py example_ssml_script.txt output.wav --ssml --config config.ini
+python synthesize.py --text-file example_ssml_script.txt output.wav --ssml --config config.ini
 ```
 
 ### Batch Processing
@@ -51,7 +43,7 @@ python synthesize.py example_ssml_script.txt output.wav --ssml --config config.i
 # Process all .txt files in a directory
 for txtfile in scripts/*.txt; do
     filename=$(basename "$txtfile" .txt)
-    python synthesize.py "$txtfile" "output/${filename}.wav" --config config.ini
+    python synthesize.py --text-file "$txtfile" "output/${filename}.wav" --config config.ini
 done
 ```
 
@@ -59,7 +51,7 @@ done
 ```powershell
 Get-ChildItem -Path "scripts\*.txt" | ForEach-Object {
     $outputFile = "output\$($_.BaseName).wav"
-    python synthesize.py $_.FullName $outputFile --config config.ini
+    python synthesize.py --text-file $_.FullName $outputFile --config config.ini
 }
 ```
 
@@ -70,7 +62,7 @@ A simple plain text example demonstrating basic file usage.
 
 **Usage:**
 ```bash
-python synthesize.py example_script.txt output.wav --config config.ini
+python synthesize.py --text-file example_script.txt output.wav --config config.ini
 ```
 
 ### `example_ssml_script.txt`
@@ -78,12 +70,12 @@ An SSML example showing voice changes, pauses, and speed control.
 
 **Usage:**
 ```bash
-python synthesize.py example_ssml_script.txt output.wav --ssml --config config.ini
+python synthesize.py --text-file example_ssml_script.txt output.wav --ssml --config config.ini
 ```
 
 ## Features
 
-✅ **Automatic Detection**: Script automatically detects if input is a file path  
+✅ **Explicit File Input**: Use `--text-file` flag for clear file input  
 ✅ **UTF-8 Encoding**: Full support for Unicode and Cyrillic text  
 ✅ **File Size Information**: Shows character count when reading from file  
 ✅ **Error Handling**: Clear error messages if file not found or cannot be read  
@@ -96,14 +88,11 @@ python synthesize.py example_ssml_script.txt output.wav --ssml --config config.i
 # Direct text (as before)
 python synthesize.py "Your text" output.wav --config config.ini
 
-# File path (automatic detection)
-python synthesize.py script.txt output.wav --config config.ini
-
-# Explicit file flag
+# File input with --text-file flag
 python synthesize.py --text-file script.txt output.wav --config config.ini
 
 # SSML from file
-python synthesize.py ssml_script.txt output.wav --ssml --config config.ini
+python synthesize.py --text-file ssml_script.txt output.wav --ssml --config config.ini
 ```
 
 ## Use Cases
@@ -122,7 +111,7 @@ python synthesize.py ssml_script.txt output.wav --ssml --config config.ini
 - **File Extension**: While `.txt` is recommended, any text file can be read
 - **Size Limit**: No artificial limit on file size (limited by API constraints)
 - **Line Breaks**: Preserved as they appear in the file
-- **Detection Logic**: If the text argument is a path to an existing file, it's read automatically
+- **Input Method**: Use the `--text-file` flag to explicitly specify a file path
 
 ## Backward Compatibility
 

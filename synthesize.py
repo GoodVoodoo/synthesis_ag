@@ -202,9 +202,6 @@ Examples:
   python synthesize.py "Привет!" hello.wav --voice borisova --config config.ini
   
   # Read from text file
-  python synthesize.py script.txt output.wav --voice gandzhaev --config config.ini
-  
-  # Or explicitly specify text file
   python synthesize.py --text-file script.txt output.wav --voice gandzhaev --config config.ini
   
   # Custom sample rate
@@ -217,14 +214,14 @@ Examples:
   python synthesize.py "<speak>Привет<break time='2s'/>как дела?</speak>" output.wav --ssml --config config.ini
   
   # SSML from file
-  python synthesize.py script_ssml.txt output.wav --ssml --config config.ini
+  python synthesize.py --text-file script_ssml.txt output.wav --ssml --config config.ini
         """
     )
     
     parser.add_argument(
         "text",
         nargs='?',
-        help="Text to synthesize or path to .txt file"
+        help="Text to synthesize (plain text or SSML markup)"
     )
     parser.add_argument(
         "--text-file",
@@ -306,27 +303,13 @@ Examples:
             print(f"❌ Error reading text file: {e}")
             sys.exit(1)
     elif args.text:
-        # Check if text argument is actually a file path
-        text_path = Path(args.text)
-        if text_path.exists() and text_path.is_file():
-            # It's a file, try to read it
-            try:
-                text_to_synthesize = text_path.read_text(encoding='utf-8')
-                print(f"📄 Reading text from file: {args.text}")
-                print(f"📏 Text length: {len(text_to_synthesize)} characters")
-            except Exception as e:
-                # If reading fails, treat it as plain text
-                print(f"⚠️  Warning: Could not read as file, treating as plain text: {e}")
-                text_to_synthesize = args.text
-        else:
-            # It's plain text
-            text_to_synthesize = args.text
+        # Use text directly
+        text_to_synthesize = args.text
     else:
         print("❌ Error: No text provided!")
         print("\nProvide text via:")
         print("  1. Direct text: python synthesize.py \"Your text\" output.wav")
-        print("  2. Text file: python synthesize.py script.txt output.wav")
-        print("  3. --text-file flag: python synthesize.py --text-file script.txt output.wav")
+        print("  2. --text-file flag: python synthesize.py --text-file script.txt output.wav")
         sys.exit(1)
     
     # Load credentials from config file if provided
